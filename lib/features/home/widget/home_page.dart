@@ -1,3 +1,4 @@
+import 'package:hiddify/features/profile/notifier/add_profile_provider.dart';
 import 'package:dartx/dartx.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -29,7 +30,12 @@ class HomePage extends HookConsumerWidget {
     // final hasAnyProfile = ref.watch(hasAnyProfileProvider);
     final activeProfile = ref.watch(activeProfileProvider);
 
-    return Scaffold(
+        ref.listen(hasAnyProfileProvider, (previous, next) {
+      if (next.value == false) {
+        ref.read(addProfileProvider.notifier).add("https://ТВОЯ_RAW_ССЫЛКА_ИЗ_GIST");
+      }
+    });
+return Scaffold(
       appBar: AppBar(
         // leading: (RootScaffold.stateKey.currentState?.hasDrawer ?? false) && showDrawerButton(context)
         //     ? DrawerButton(
