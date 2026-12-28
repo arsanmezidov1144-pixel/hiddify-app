@@ -158,7 +158,6 @@ jobs:
           cp build/app/outputs/bundle/release/app-release.aab out/hiddify-android-market.aab
 
       - name: Upload the artifact
-        if: inputs.release
         uses: actions/upload-artifact@v7
         with:
           name: android-${{ matrix.target }}
