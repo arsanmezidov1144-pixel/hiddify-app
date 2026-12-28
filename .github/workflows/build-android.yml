@@ -117,10 +117,15 @@ jobs:
       # Maven Central answers 429 (Too Many Requests) to the runners at busy times, and Gradle's
       # own retry waits only 100 ms; without a Gradle cache every build downloads its
       # dependencies. A build that failed on a download is run again after a pause.
+      - name: Get Hiddify Core
+        run: |
+          make android-libs || true
+
       - name: Build
         run: |
           flutter build apk --release --split-per-abi
           flutter build apk --release
+
 
 
       - name: Upload debug symbols to Sentry
